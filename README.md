@@ -8,10 +8,10 @@ Students can browse events, see the details, and register. Admins can create, ed
 
 ## Group members
 
-- _Name_ (Project Leader / System Analyst)
-- _Name_ (Technical Writer)
-- _Name_ (Frontend Developer)
-- _Name_ (Frontend Developer)
+- Esparago, Faye (Project Leader / System Analyst)
+- Hina, Daniella (Technical Writer)
+- Oseo, Billy Josh  R. (Frontend Developer)
+- Lacra, Christian Nhel (Frontend Developer)
 
 ## Features
 
