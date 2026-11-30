@@ -57,57 +57,104 @@ function EventForm({
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    setSubmitting(true);
-    await onSubmit(values);
-    setSubmitting(false);
+    try {
+      setSubmitting(true);
+      await onSubmit(values);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div>
+      <div className="field">
         <label htmlFor="title">Title</label>
-        <input id="title" name="title" value={values.title} onChange={handleChange} aria-invalid={!!errors.title} />
-        {errors.title && <p role="alert">{errors.title}</p>}
+        <input
+          id="title"
+          name="title"
+          value={values.title}
+          onChange={handleChange}
+          aria-invalid={!!errors.title}
+        />
+        {errors.title && <p className="field-error">{errors.title}</p>}
       </div>
 
-      <div>
+      <div className="field">
         <label htmlFor="description">Description</label>
-        <textarea id="description" name="description" value={values.description} onChange={handleChange} aria-invalid={!!errors.description} />
-        {errors.description && <p role="alert">{errors.description}</p>}
+        <textarea
+          id="description"
+          name="description"
+          value={values.description}
+          onChange={handleChange}
+          aria-invalid={!!errors.description}
+        />
+        {errors.description && <p className="field-error">{errors.description}</p>}
       </div>
 
-      <div>
-        <label htmlFor="category">Category</label>
-        <input id="category" name="category" value={values.category} onChange={handleChange} aria-invalid={!!errors.category} />
-        {errors.category && <p role="alert">{errors.category}</p>}
+      <div className="form-grid">
+        <div className="field">
+          <label htmlFor="category">Category</label>
+          <input
+            id="category"
+            name="category"
+            placeholder="e.g. Sports"
+            value={values.category}
+            onChange={handleChange}
+            aria-invalid={!!errors.category}
+          />
+          {errors.category && <p className="field-error">{errors.category}</p>}
+        </div>
+
+        <div className="field">
+          <label htmlFor="date">Date</label>
+          <input
+            id="date"
+            name="date"
+            type="date"
+            value={values.date}
+            onChange={handleChange}
+            aria-invalid={!!errors.date}
+          />
+          {errors.date && <p className="field-error">{errors.date}</p>}
+        </div>
+
+        <div className="field">
+          <label htmlFor="venue">Venue</label>
+          <input
+            id="venue"
+            name="venue"
+            value={values.venue}
+            onChange={handleChange}
+            aria-invalid={!!errors.venue}
+          />
+          {errors.venue && <p className="field-error">{errors.venue}</p>}
+        </div>
+
+        <div className="field">
+          <label htmlFor="capacity">Capacity</label>
+          <input
+            id="capacity"
+            name="capacity"
+            type="number"
+            min="1"
+            value={values.capacity || ""}
+            onChange={handleChange}
+            aria-invalid={!!errors.capacity}
+          />
+          {errors.capacity && <p className="field-error">{errors.capacity}</p>}
+        </div>
       </div>
 
-      <div>
-        <label htmlFor="date">Date</label>
-        <input id="date" name="date" type="date" value={values.date} onChange={handleChange} aria-invalid={!!errors.date} />
-        {errors.date && <p role="alert">{errors.date}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="venue">Venue</label>
-        <input id="venue" name="venue" value={values.venue} onChange={handleChange} aria-invalid={!!errors.venue} />
-        {errors.venue && <p role="alert">{errors.venue}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="capacity">Capacity</label>
-        <input id="capacity" name="capacity" type="number" value={values.capacity || ""} onChange={handleChange} aria-invalid={!!errors.capacity} />
-        {errors.capacity && <p role="alert">{errors.capacity}</p>}
-      </div>
-
-      <button type="submit" disabled={submitting}>
-        {submitting ? "Saving..." : submitLabel}
-      </button>
-      {onCancel && (
-        <button type="button" onClick={onCancel}>
-          Cancel
+      <div className="btn-row">
+        <button type="submit" className="btn" disabled={submitting}>
+          {submitting ? "Saving..." : submitLabel}
         </button>
-      )}
+        {onCancel && (
+          <button type="button" className="btn btn-outline" onClick={onCancel}>
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }
