@@ -21,6 +21,7 @@ const emptyForm: EventInput = {
   capacity: 0,
   imageUrl: "",
   organizer: "",
+  time: "",
 };
 
 function validate(v: EventInput): Errors {
@@ -153,7 +154,18 @@ function EventForm({
         </div>
       </div>
 
-      <div className="form-grid">
+      <div className="form-grid form-grid-even">
+        <div className="field">
+          <label htmlFor="time">Time (optional)</label>
+          <input
+            id="time"
+            name="time"
+            type="time"
+            value={values.time ?? ""}
+            onChange={handleChange}
+          />
+        </div>
+
         <div className="field">
           <label htmlFor="organizer">Organizer (optional)</label>
           <input
@@ -170,19 +182,19 @@ function EventForm({
             ))}
           </datalist>
         </div>
+      </div>
 
-        <div className="field">
-          <label htmlFor="imageUrl">Poster image link (optional)</label>
-          <input
-            id="imageUrl"
-            name="imageUrl"
-            placeholder="/posters/fita-2026.jpg"
-            value={values.imageUrl ?? ""}
-            onChange={handleChange}
-            aria-invalid={!!errors.imageUrl}
-          />
-          {errors.imageUrl && <p className="field-error">{errors.imageUrl}</p>}
-        </div>
+      <div className="field form-row-gap">
+        <label htmlFor="imageUrl">Poster image link (optional)</label>
+        <input
+          id="imageUrl"
+          name="imageUrl"
+          placeholder="/posters/fita-2026.jpg"
+          value={values.imageUrl ?? ""}
+          onChange={handleChange}
+          aria-invalid={!!errors.imageUrl}
+        />
+        {errors.imageUrl && <p className="field-error">{errors.imageUrl}</p>}
       </div>
 
       <div className="btn-row">

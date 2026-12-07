@@ -970,3 +970,30 @@ td .btn-row {
     transition: none;
   }
 }
+
+/* Poster on the event details page */
+.details-banner {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* Time + Organizer sit side by side, equal width; poster link goes below */
+.form-grid.form-grid-even {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1rem;
+}
+
+.form-row-gap {
+  margin-top: 1rem;
+}
+
+@media (max-width: 760px) {
+  .form-grid.form-grid-even {
+    grid-template-columns: 1fr;
+  }
+}

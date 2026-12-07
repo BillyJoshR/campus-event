@@ -12,7 +12,8 @@ import {
 } from "../services/registrationService";
 import type { EventItem } from "../types/event";
 import type { Registration } from "../types/registration";
-import { formatDate, todayISO } from "../utils/formatDate";
+import { getOrganizerLogo } from "../data/organizers";
+import { formatDate, formatTime, todayISO } from "../utils/formatDate";
 
 type Status = { type: "success" | "error"; text: string } | null;
 
@@ -121,6 +122,7 @@ function EventDetails() {
   }
 
   const isPast = event.date < todayISO();
+  const logo = getOrganizerLogo(event.organizer);
 
   return (
     <div>
@@ -129,6 +131,13 @@ function EventDetails() {
       </p>
 
       <article className="card">
+        {event.imageUrl && (
+          <img
+            className="details-banner"
+            src={event.imageUrl}
+            alt={`Poster for ${event.title}`}
+          />
+        )}
         <span className="tag">{event.category}</span>
         <h1>{event.title}</h1>
 
@@ -137,10 +146,25 @@ function EventDetails() {
             <span className="meta-label">Date</span>
             <span className="meta-value">{formatDate(event.date)}</span>
           </div>
+          {event.time && (
+            <div>
+              <span className="meta-label">Time</span>
+              <span className="meta-value">{formatTime(event.time)}</span>
+            </div>
+          )}
           <div>
             <span className="meta-label">Venue</span>
             <span className="meta-value">{event.venue}</span>
           </div>
+          {event.organizer && (
+            <div>
+              <span className="meta-label">Organizer</span>
+              <span className="meta-value org">
+                {logo && <img src={logo} alt="" />}
+                {event.organizer}
+              </span>
+            </div>
+          )}
           <div>
             <span className="meta-label">Capacity</span>
             <span className="meta-value">{event.capacity} seats</span>

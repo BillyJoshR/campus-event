@@ -8,6 +8,7 @@ export type EventItem = {
   capacity: number;
   imageUrl?: string;
   organizer?: string;
+  time?: string; // "14:30" (24h, optional)
 };
 
 export type EventInput = Omit<EventItem, "id">;

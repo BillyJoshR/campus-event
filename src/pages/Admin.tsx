@@ -105,6 +105,7 @@ function Admin() {
                     capacity: editing.capacity,
                     imageUrl: editing.imageUrl ?? "",
                     organizer: editing.organizer ?? "",
+                    time: editing.time ?? "",
                   }
                 : undefined
             }

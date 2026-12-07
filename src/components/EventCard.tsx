@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { EventItem } from "../types/event";
 import { getOrganizerLogo } from "../data/organizers";
-import { todayISO } from "../utils/formatDate";
+import { formatTime, todayISO } from "../utils/formatDate";
 
 type Props = {
   event: EventItem;
@@ -50,7 +50,10 @@ function EventCard({ event }: Props) {
           {isPast && <span className="tag tag-past">Past</span>}
         </div>
         <h3>{event.title}</h3>
-        <p className="meta-line">{event.venue}</p>
+        <p className="meta-line">
+          {event.time ? `${formatTime(event.time)} · ` : ""}
+          {event.venue}
+        </p>
         <p className="clamp">{event.description}</p>
         <p className="muted small seats">{event.capacity} seats</p>
 
