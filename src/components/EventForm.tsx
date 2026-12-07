@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import type { EventInput } from "../types/event";
+import { organizers } from "../data/organizers";
 
 type Props = {
   initialValues?: EventInput;
@@ -18,6 +19,8 @@ const emptyForm: EventInput = {
   date: "",
   venue: "",
   capacity: 0,
+  imageUrl: "",
+  organizer: "",
 };
 
 function validate(v: EventInput): Errors {
@@ -29,6 +32,11 @@ function validate(v: EventInput): Errors {
   if (!v.venue.trim()) errors.venue = "Venue is required.";
   if (!Number.isFinite(v.capacity) || v.capacity < 1) {
     errors.capacity = "Capacity must be at least 1.";
+  }
+  const img = (v.imageUrl ?? "").trim();
+  if (img && !/^(https?:\/\/|\/)/.test(img)) {
+    errors.imageUrl =
+      "Use a full link (https://...) or a path like /posters/name.jpg.";
   }
   return errors;
 }
@@ -142,6 +150,38 @@ function EventForm({
             aria-invalid={!!errors.capacity}
           />
           {errors.capacity && <p className="field-error">{errors.capacity}</p>}
+        </div>
+      </div>
+
+      <div className="form-grid">
+        <div className="field">
+          <label htmlFor="organizer">Organizer (optional)</label>
+          <input
+            id="organizer"
+            name="organizer"
+            list="organizer-options"
+            placeholder="e.g. Computing Society"
+            value={values.organizer ?? ""}
+            onChange={handleChange}
+          />
+          <datalist id="organizer-options">
+            {Object.keys(organizers).map((name) => (
+              <option key={name} value={name} />
+            ))}
+          </datalist>
+        </div>
+
+        <div className="field">
+          <label htmlFor="imageUrl">Poster image link (optional)</label>
+          <input
+            id="imageUrl"
+            name="imageUrl"
+            placeholder="/posters/fita-2026.jpg"
+            value={values.imageUrl ?? ""}
+            onChange={handleChange}
+            aria-invalid={!!errors.imageUrl}
+          />
+          {errors.imageUrl && <p className="field-error">{errors.imageUrl}</p>}
         </div>
       </div>
 

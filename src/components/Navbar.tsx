@@ -21,6 +21,7 @@ function Navbar() {
     <header className="site-header">
       <div className="container nav-bar">
         <Link to="/" className="brand" onClick={closeMenu}>
+        <img src="/campusIcon2.png" alt="Campus Events Logo" className="src" />
           Campus<span>Events</span>
         </Link>
 

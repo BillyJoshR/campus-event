@@ -103,6 +103,8 @@ function Admin() {
                     date: editing.date,
                     venue: editing.venue,
                     capacity: editing.capacity,
+                    imageUrl: editing.imageUrl ?? "",
+                    organizer: editing.organizer ?? "",
                   }
                 : undefined
             }
